@@ -71,7 +71,9 @@ class BaseTask(ABC):
         dim_bounds = list(zip(min_dim_lens, max_dim_lens)) #[(15, 205), (15, 205)]
 
         # For random number of times
-        sample_mask = None
+        # [added, not in original code] optional anatomy mask (H x W bool) passed as sample_mask=...;
+        # original code hard-coded None, which is still the default.
+        sample_mask = kwargs.get('sample_mask', None)
 
         for i in range(2):
 
@@ -109,11 +111,17 @@ class BaseTask(ABC):
         max_corner = sample_shape - curr_anomaly_shape
 
         # - Apply anomaly at location
+        tries = 0
         while True:
             anomaly_corner = self.rng.integers(min_corner, max_corner, endpoint=True)
 
             # If the sample mask is None, any location within the bounds is valid
             if sample_mask is None:
+                break
+            # [added, not in original code] give up after 200 tries (unconstrained placement)
+            # instead of looping forever when the anomaly cannot fit inside the mask
+            tries += 1
+            if tries > 200:
                 break
             # Otherwise, we need to check that the intersection of the anomaly mask and the sample mask is at least 50%
             target_patch_obj_mask = sample_mask[get_patch_slices(anomaly_corner, curr_anomaly_mask.shape)]

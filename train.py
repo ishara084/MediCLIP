@@ -46,6 +46,16 @@ def main(args):
     with open(args.config_path) as f:
         args.config = EasyDict(yaml.load(f, Loader=yaml.FullLoader))
 
+    # [added, not in original code] opt-in seeding; without --seed behaviour is unchanged
+    if args.seed is not None:
+        set_seed(seed=args.seed)
+        print("seed fixed to {}".format(args.seed))
+
+    # [added, not in original code] quick code check: override the number of epochs.
+    # Runs started with --epochs are ignored by tools/collect_results.py (not real experiments).
+    if args.epochs is not None:
+        args.config.epoch = args.epochs
+
     model, preprocess, model_cfg = open_clip.create_model_and_transforms(args.config.model_name, args.config.image_size, device=device)
 
     for param in model.parameters():
@@ -327,6 +337,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Train MediCLIP")
     parser.add_argument("--config_path", type=str, default='config/brainmri.yaml', help="model configs")
     parser.add_argument("--k_shot", type=int, default=16, help="normal image number")
+    # [added, not in original code] feature flag: omit to keep the original unseeded behaviour
+    parser.add_argument("--seed", type=int, default=None, help="fix all random seeds (off by default)")
+    # [added, not in original code] smoke test: e.g. --epochs 5 (one validation) to check the code runs
+    parser.add_argument("--epochs", type=int, default=None, help="override config epochs (quick code check)")
     args = parser.parse_args()
     torch.multiprocessing.set_start_method("spawn")
     main(args)

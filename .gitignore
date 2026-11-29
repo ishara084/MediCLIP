@@ -1,0 +1,4 @@
+data/*/
+results/
+vis_results/
+.idea/
