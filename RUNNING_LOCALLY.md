@@ -48,6 +48,7 @@ C:\Users\ishar\anaconda3\envs\mediclip\python.exe -m pip install Pillow==9.1.1 s
 3. The run configurations in `.run/` appear in the run dropdown automatically:
    - **Train BrainMRI / BUSI / CheXpert (k=16)**: `train.py --config_path config/<ds>.yaml --k_shot 16`
    - **Test BrainMRI (pick checkpoint)**: asks you for a `.pkl` file, then runs `test.py`.
+   - **Experiment: &lt;dataset&gt; baseline / C1 anatomy (seed 100)**: the tracked 50-epoch experiment runs.
 
 Training writes to `results/<timestamp>/` (log + `checkpoints_<epoch>.pkl`, saved whenever the
 validation AUROC improves). `test.py` writes heat-map visualisations to `vis_results/<dataset>/`.
@@ -56,7 +57,8 @@ validation AUROC improves). `test.py` writes heat-map visualisations to `vis_res
 
 All changes (minor and major), experiment runs, results and figures are tracked in
 **[experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md)**. Experiment configs are in
-`config/experiments/`. After a run finishes, update the tracker (it finds new runs by itself):
+`config/experiments/<experiment>/<dataset>.yaml` (e.g. `baseline/chexpert.yaml`,
+`C1_anatomy/chexpert.yaml`). After a run finishes, update the tracker (it finds new runs by itself):
 
 ```powershell
 C:\Users\ishar\anaconda3\envs\mediclip\python.exe tools/collect_results.py

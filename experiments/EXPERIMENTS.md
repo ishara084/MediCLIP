@@ -4,11 +4,17 @@ Every change we make to the original MediCLIP code, and the results of every rea
 
 ## How it works
 
-1. Each experiment has a config in `config/experiments/`, with a label block at the top
-   (`exp_name`, `exp_type`: baseline / major / variation, `exp_change`, `exp_description`).
+1. Configs are grouped by experiment: one folder per experiment, one file per dataset.
+   ```
+   config/experiments/
+     baseline/      brainmri.yaml  busi.yaml  chexpert.yaml   (original method)
+     C1_anatomy/    brainmri.yaml  chexpert.yaml              (C1 switched on)
+   ```
+   Each file has a label block at the top (`exp_name`, `exp_type`: baseline / major / variation,
+   `exp_change`, `exp_description`). A new experiment = a new folder (e.g. `C2_<name>/`).
 2. Train with seed 100:
    ```powershell
-   C:\Users\ishar\anaconda3\envs\mediclip\python.exe train.py --config_path config/experiments/<name>.yaml --k_shot 16 --seed 100
+   C:\Users\ishar\anaconda3\envs\mediclip\python.exe train.py --config_path config/experiments/<experiment>/<dataset>.yaml --k_shot 16 --seed 100
    ```
 3. Update the tracker (it finds finished runs by itself; you never edit the CSVs):
    ```powershell
