@@ -1,16 +1,16 @@
 # --- experiment tracking (read by tools/collect_results.py, ignored by training) ---
-exp_name: chexpert_C1_size0.5
-exp_type: variation          # baseline | major | variation
+exp_name: brainmri_C1_anatomy
+exp_type: major             # baseline | major | variation
 exp_change: C1
-exp_description: "Lesion size x0.5, random placement"
+exp_description: "Anatomy-aware lesion placement, head mask (original lesion size)"
 # ------------------------------------------------------------------------------
 version: v1.0.0
 random_seed: 100
 
 data_root: data
+train_dataset: brainmri
+test_datasets: [brainmri]
 
-train_dataset: chexpert
-test_datasets: [chexpert]
 
 epoch: 50
 batch_size: 8
@@ -33,7 +33,6 @@ prompt_maker: coop
 n_learnable_token: 8
 CSC: True
 class_token_positions: [end]
-
 
 save_root: results
 
@@ -64,5 +63,5 @@ prompts:
         pathological condition,
         pathological abnormality
   ]
-# [added] anatomy-aware synthesis experiment
-anomaly_size_scale: 0.5
+# [added] anatomy-aware synthesis (C1): lesions >=50% inside the head mask (tools/make_brain_masks.py)
+anatomy_mask_dir: anatomy_masks

@@ -1,7 +1,6 @@
 run_id,dataset,type,change,description,seed,mean_last3,last,best,best_epoch,delta_vs_baseline,pixel_mean_last3,config,log,date
 brainmri_baseline_s100,brainmri,baseline,-,Original method (fixed 50-epoch baseline),100,91.47,91.14,91.86,40,,,config/experiments/brainmri_baseline.yaml,results/2026_11_29_11_35_28/logger.log,2026-11-29
+brainmri_C1_anatomy_s100,brainmri,major,C1,"Anatomy-aware lesion placement, head mask (original lesion size)",100,91.76,90.92,93.0,30,0.29,,config/experiments/brainmri_C1_anatomy.yaml,results/2026_11_29_19_41_32/logger.log,2026-11-29
 busi_baseline_s100,busi,baseline,-,Original method (fixed 50-epoch baseline),100,83.45,85.09,89.45,5,,87.63,config/experiments/busi_baseline.yaml,results/2026_11_29_11_42_55/logger.log,2026-11-29
 chexpert_baseline_s100,chexpert,baseline,-,Original method (fixed 50-epoch baseline),100,71.51,71.58,71.6,40,,,config/experiments/chexpert_baseline.yaml,results/2026_11_24_12_59_00/logger.log,2026-11-24
 chexpert_C1_anatomy_s100,chexpert,major,C1,Anatomy-aware lesion placement (original lesion size),100,69.53,69.64,69.64,50,-1.98,,config/experiments/chexpert_C1_anatomy.yaml,results/2026_11_24_13_31_46/logger.log,2026-11-24
-chexpert_C1_size0.5_anatomy_s100,chexpert,variation,C1,Lesion size x0.5 + anatomy-aware placement,100,64.12,62.64,65.88,35,-7.39,,config/experiments/chexpert_C1_size0.5_anatomy.yaml,results/2026_11_24_13_16_58/logger.log,2026-11-24
-chexpert_C1_size0.5_s100,chexpert,variation,C1,"Lesion size x0.5, random placement",100,62.22,61.41,63.17,40,-9.29,,config/experiments/chexpert_C1_size0.5.yaml,results/2026_11_24_13_08_05/logger.log,2026-11-24

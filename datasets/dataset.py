@@ -36,15 +36,9 @@ class TrainDataset(torch.utils.data.Dataset):
         self.augs,self.augs_pro = self.load_anomaly_syn()
         assert sum(self.augs_pro)==1.0
 
-        # [added, not in original code] optional config keys; absent = original behaviour
-        #   anomaly_size_scale: multiply every task's min/max anomaly size (fraction of image side)
-        #   anatomy_mask_dir:   folder (inside the dataset root) of precomputed anatomy masks, see
-        #                       tools/make_cxr_masks.py; anomalies must then lie >=50% inside the mask
-        size_scale = self.args.get('anomaly_size_scale', None)
-        if size_scale is not None:
-            for aug in self.augs:
-                aug.min_anom_prop *= size_scale
-                aug.max_anom_prop *= size_scale
+        # [added, not in original code] optional config key; absent = original behaviour
+        #   anatomy_mask_dir: folder (inside the dataset root) of precomputed anatomy masks, see
+        #                     tools/make_cxr_masks.py / make_brain_masks.py; anomalies must then lie >=50% inside the mask
         self.anatomy_mask_dir = self.args.get('anatomy_mask_dir', None)
 
     def read_anatomy_mask(self, filename):

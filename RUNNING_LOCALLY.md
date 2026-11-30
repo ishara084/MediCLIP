@@ -68,8 +68,13 @@ C:\Users\ishar\anaconda3\envs\mediclip\python.exe tools/collect_results.py
 |---|---|
 | Reproducible runs | `train.py ... --seed 100` |
 | Quick code check (smoke test, not tracked) | `train.py ... --epochs 5` |
-| Anatomy-aware anomaly placement (C1) | config `anatomy_mask_dir: anatomy_masks` (CheXpert; masks in `data/chexpert/anatomy_masks/`) |
-| Lesion-size scaling | config `anomaly_size_scale: 0.5` (any float) |
+| Anatomy-aware anomaly placement (C1) | config `anatomy_mask_dir: anatomy_masks` (CheXpert and BrainMRI; masks in `data/<dataset>/anatomy_masks/`) |
+
+BrainMRI head masks (simple thresholding, a few seconds, `mediclip` env):
+
+```powershell
+C:\Users\ishar\anaconda3\envs\mediclip\python.exe tools/make_brain_masks.py --source data/brainmri
+```
 
 Regenerating the CheXpert lung and heart masks (only needed if `data/chexpert` changes) uses the
 separate `cxrseg` env (= mediclip + `torchxrayvision==1.2.4`, the last version that works with torch 1.11):
